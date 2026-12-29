@@ -1,0 +1,40 @@
+services:
+  backend:
+    build: ./ORSProject_10
+    container_name: ors-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/orsproject_10?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  frontend:
+    build: ./ORSProject-10-UI/frontend
+    container_name: ors-frontend
+    ports:
+      - "4200:8080"
+    depends_on:
+      - backend
+
+  mysql:
+    image: mysql:8.0
+    container_name: ors-mysql-project10
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: orsproject_10
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql_data:
