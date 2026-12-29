@@ -13,7 +13,7 @@ services:
         condition: service_healthy
 
   frontend:
-    build: ./ORSProject-10-UI/frontend
+    build: ./ORSProject-10-UI
     container_name: ors-frontend
     ports:
       - "4200:8080"
