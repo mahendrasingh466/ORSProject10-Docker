@@ -1,0 +1,64 @@
+
+:host {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.signup-page {
+    flex: 1;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 15px;
+
+    background:
+        linear-gradient(
+            rgba(225, 241, 255, 0.35),
+            rgba(225, 241, 255, 0.35)
+        ),
+        url('/assets/learning-bg.png') center center / cover no-repeat;
+}
+
+.signup-card {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 35px 40px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e4edf7;
+}
+
+.signup-card h1 {
+    font-size: 36px;
+}
+
+.signup-card .form-control,
+.signup-card .form-select {
+    min-height: 41px;
+    border-radius: 8px;
+}
+
+.signup-card .form-control:focus,
+.signup-card .form-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.signup-card .btn {
+    min-width: 85px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+@media (max-width: 576px) {
+    .signup-card {
+        padding: 25px 18px;
+    }
+
+    .signup-card h1 {
+        font-size: 27px;
+    }
+}

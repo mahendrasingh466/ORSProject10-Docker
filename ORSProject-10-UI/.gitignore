@@ -1,0 +1,18 @@
+# Node modules
+node_modules/
+
+# Angular build
+dist/
+
+# Angular cache
+.angular/
+
+# Environment files
+.env
+.env.*
+
+# IDE files
+.vscode/*
+
+# Logs
+*.log

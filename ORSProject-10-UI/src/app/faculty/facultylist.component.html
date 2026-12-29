@@ -1,0 +1,175 @@
+<app-navbar></app-navbar>
+<main class="container-fluid ors-page py-4">
+
+    <h2 class="text-center text-primary fw-bold mb-3 ors-page-title">
+        Faculty List
+    </h2>
+
+    <!-- Success and Error Message -->
+    <div class="text-center mb-3" style="min-height: 25px;">
+        <h5 class="text-success mb-0" *ngIf="!form.error && form.message">
+            {{ form.message }}
+        </h5>
+
+        <h5 class="text-danger mb-0" *ngIf="form.error && form.message">
+            {{ form.message }}
+        </h5>
+    </div>
+
+    <div *ngIf="form.list.length > 0">
+
+        <!-- Search Section -->
+        <div class="card shadow-sm border-0 p-3 mb-4">
+            <div class="row align-items-end g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">First Name:</label>
+                    <input
+                        type="text"
+                        name="firstName"
+                        [(ngModel)]="form.searchParams.firstName"
+                        placeholder="Enter First Name"
+                        class="form-control">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Email ID:</label>
+                    <input
+                        type="text"
+                        name="email"
+                        [(ngModel)]="form.searchParams.email"
+                        placeholder="Enter Email ID"
+                        class="form-control">
+                </div>
+
+                <div class="col-md-4">
+                    <button (click)="search()" class="btn btn-primary me-2">
+                        Search
+                    </button>
+
+                    <button (click)="reset()" class="btn btn-outline-secondary">
+                        Reset
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Faculty Table -->
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle text-center mb-3">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>
+                            <input
+                                type="checkbox"
+                                [(ngModel)]="isMasterSel"
+                                (change)="checkUncheckAll($event)"
+                                class="form-check-input">
+                        </th>
+                        <th>S.No</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Date of Birth</th>
+                        <th>Gender</th>
+                        <th>Phone No</th>
+                        <th>Email ID</th>
+                        <th>Qualification</th>
+                        <th>College</th>
+                        <th>Course</th>
+                        <th>Subject</th>
+                        <th>Edit</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let m of form.list; let i = index">
+
+                        <td>
+                            <input
+                                type="checkbox"
+                                #checkboxes
+                                (change)="checklistUpdate()"
+                                [id]="m.id"
+                                [value]="isMasterSel"
+                                class="form-check-input">
+                        </td>
+
+                        <td>{{ (form.pageNo * 5) + i + 1 }}</td>
+                        <td>{{ m.firstName }}</td>
+                        <td>{{ m.lastName }}</td>
+                        <td>{{ m.dob | date : 'dd-MM-yyyy' }}</td>
+                        <td>{{ m.gender }}</td>
+                        <td>{{ m.phoneNo }}</td>
+                        <td>{{ m.email }}</td>
+                        <td>{{ m.qualification }}</td>
+                        <td>{{ m.collegeName }}</td>
+                        <td>{{ m.courseName }}</td>
+                        <td>{{ m.subjectName }}</td>
+
+                        <td>
+                            <a
+                                (click)="forward('/faculty/' + m.id)"
+                                class="btn btn-outline-primary btn-sm">
+                                Edit
+                            </a>
+                        </td>
+
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+        <!-- Pagination and Actions -->
+        <div class="card shadow-sm border-0 p-3">
+            <div class="row g-2 align-items-center">
+
+                <div class="col-md-3">
+                    <button
+                        (click)="previous()"
+                        [disabled]="form.pageNo == 0"
+                        class="btn btn-outline-primary btn-sm">
+                        Previous
+                    </button>
+                </div>
+
+                <div class="col-md-3 text-md-center">
+                    <button
+                        (click)="forward('/faculty')"
+                        class="btn btn-success btn-sm">
+                        New
+                    </button>
+                </div>
+
+                <div class="col-md-3 text-md-center">
+                    <button
+                        (click)="deleteMany()"
+                        class="btn btn-danger btn-sm">
+                        Delete
+                    </button>
+                </div>
+
+                <div class="col-md-3 text-md-end">
+                    <button
+                        (click)="next()"
+                        [disabled]="form.nextListSize == 0"
+                        class="btn btn-outline-primary btn-sm">
+                        Next
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Back Button -->
+    <div *ngIf="form.list.length == 0" class="text-center mt-3">
+        <button (click)="reset()" class="btn btn-outline-secondary btn-sm">
+            Back
+        </button>
+    </div>
+
+</main>

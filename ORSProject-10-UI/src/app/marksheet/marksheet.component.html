@@ -1,0 +1,173 @@
+<app-navbar></app-navbar>
+<main class="container py-4 ors-page">
+
+    <div class="card shadow-sm border-0 p-4 mx-auto"
+         style="max-width: 750px;">
+
+        <h2 *ngIf="!form.data.id"
+            class="text-center text-primary fw-bold mb-3 ors-page-title">
+            Add Marksheet
+        </h2>
+
+        <h2 *ngIf="form.data.id > 0"
+            class="text-center text-primary fw-bold mb-3 ors-page-title">
+            Update Marksheet
+        </h2>
+
+        <!-- Success and Error Message -->
+        <div class="text-center mb-3" style="min-height: 25px;">
+
+            <h5 class="text-success mb-0"
+                *ngIf="!form.error && form.message">
+                {{ form.message }}
+            </h5>
+
+            <h5 class="text-danger mb-0"
+                *ngIf="form.error && form.message">
+                {{ form.message }}
+            </h5>
+
+        </div>
+
+        <!-- Marksheet Form -->
+        <table class="table table-borderless align-middle mb-3">
+
+            <tbody>
+
+                <tr>
+                    <th class="table-light" style="width: 30%;">
+                        Roll No <span class="text-danger">*</span>
+                    </th>
+
+                    <td>
+                        <input
+                            type="text"
+                            name="rollNo"
+                            [(ngModel)]="form.data.rollNo"
+                            maxlength="5"
+                            placeholder="Enter Roll No"
+                            class="form-control form-control-sm">
+
+                        <small class="text-danger">
+                            {{ form.inputerror.rollNo }}
+                        </small>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th class="table-light">
+                        Name <span class="text-danger">*</span>
+                    </th>
+
+                    <td>
+                        <select
+                            name="studentId"
+                            [(ngModel)]="form.data.studentId"
+                            class="form-select form-select-sm">
+
+                            <option value="undefined">
+                                ------------Select------------
+                            </option>
+
+                            <option
+                                *ngFor="let obj of form.preload.studentList"
+                                [value]="obj.key">
+                                {{ obj.value }}
+                            </option>
+
+                        </select>
+
+                        <small class="text-danger">
+                            {{ form.inputerror.studentId }}
+                        </small>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th class="table-light">
+                        Physics <span class="text-danger">*</span>
+                    </th>
+
+                    <td>
+                        <input
+                            type="text"
+                            name="physics"
+                            [(ngModel)]="form.data.physics"
+                            maxlength="3"
+                            placeholder="Enter Physics Marks"
+                            class="form-control form-control-sm">
+
+                        <small class="text-danger">
+                            {{ form.inputerror.physics }}
+                        </small>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th class="table-light">
+                        Chemistry <span class="text-danger">*</span>
+                    </th>
+
+                    <td>
+                        <input
+                            type="text"
+                            name="chemistry"
+                            [(ngModel)]="form.data.chemistry"
+                            maxlength="3"
+                            placeholder="Enter Chemistry Marks"
+                            class="form-control form-control-sm">
+
+                        <small class="text-danger">
+                            {{ form.inputerror.chemistry }}
+                        </small>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th class="table-light">
+                        Maths <span class="text-danger">*</span>
+                    </th>
+
+                    <td>
+                        <input
+                            type="text"
+                            name="maths"
+                            [(ngModel)]="form.data.maths"
+                            maxlength="3"
+                            placeholder="Enter Maths Marks"
+                            class="form-control form-control-sm">
+
+                        <small class="text-danger">
+                            {{ form.inputerror.maths }}
+                        </small>
+                    </td>
+                </tr>
+
+                <!-- Buttons -->
+                <tr>
+                    <th></th>
+
+                    <td class="pt-3">
+
+                        <button
+                            (click)="submit()"
+                            class="btn btn-primary px-4 me-2">
+                            Save
+                        </button>
+
+                        <button
+                            (click)="forward('marksheetlist')"
+                            class="btn btn-outline-secondary px-4">
+                            List
+                        </button>
+
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>

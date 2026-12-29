@@ -1,0 +1,200 @@
+
+<app-navbar></app-navbar>
+<main class="signup-page">
+    <div class="container">
+
+        <div class="card signup-card border-0 shadow rounded-3 mx-auto">
+
+            <h1 class="text-center text-primary fw-bold mb-4">
+                {{ 'UserRegistration' | translate }}
+            </h1>
+
+            <!-- Success and Error Message -->
+            <div class="text-center mb-3" aria-live="polite">
+
+                <div class="text-success fw-semibold"
+                     *ngIf="!form.error && form.message">
+                    {{ form.message }}
+                </div>
+
+                <div class="text-danger fw-semibold"
+                     *ngIf="form.error && form.message">
+                    {{ form.message }}
+                </div>
+
+            </div>
+
+            <!-- First Name -->
+            <div class="row align-items-center g-2 mb-3">
+                <label class="col-sm-4 col-form-label fw-semibold">
+                    {{ 'FirstName' | translate }}
+                    <span class="text-danger">*</span>
+                </label>
+
+                <div class="col-sm-8">
+                    <input class="form-control"
+                           type="text"
+                           name="firstName"
+                           [(ngModel)]="form.data.firstName"
+                           placeholder="Enter First Name">
+
+                    <small class="text-danger">
+                        {{ form.inputerror.firstName }}
+                    </small>
+                </div>
+            </div>
+
+            <!-- Last Name -->
+            <div class="row align-items-center g-2 mb-3">
+                <label class="col-sm-4 col-form-label fw-semibold">
+                    {{ 'LastName' | translate }}
+                    <span class="text-danger">*</span>
+                </label>
+
+                <div class="col-sm-8">
+                    <input class="form-control"
+                           type="text"
+                           name="lastName"
+                           [(ngModel)]="form.data.lastName"
+                           placeholder="Enter Last Name">
+
+                    <small class="text-danger">
+                        {{ form.inputerror.lastName }}
+                    </small>
+                </div>
+            </div>
+
+            <!-- Login ID -->
+            <div class="row align-items-center g-2 mb-3">
+                <label class="col-sm-4 col-form-label fw-semibold">
+                    {{ 'LoginId' | translate }}
+                    <span class="text-danger">*</span>
+                </label>
+
+                <div class="col-sm-8">
+                    <input class="form-control"
+                           type="text"
+                           name="loginId"
+                           [(ngModel)]="form.data.loginId"
+                           placeholder="Enter Login ID">
+
+                    <small class="text-danger">
+                        {{ form.inputerror.loginId }}
+                    </small>
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="row align-items-center g-2 mb-3">
+                <label class="col-sm-4 col-form-label fw-semibold">
+                    {{ 'Password' | translate }}
+                    <span class="text-danger">*</span>
+                </label>
+
+                <div class="col-sm-8">
+                    <input class="form-control"
+                           type="password"
+                           name="password"
+                           [(ngModel)]="form.data.password"
+                           placeholder="Enter Password">
+
+                    <small class="text-danger">
+                        {{ form.inputerror.password }}
+                    </small>
+                </div>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="row align-items-center g-2 mb-3">
+                <label class="col-sm-4 col-form-label fw-semibold">
+                    {{ 'DateOfBirth' | translate }}
+                    <span class="text-danger">*</span>
+                </label>
+
+                <div class="col-sm-8">
+                    <input class="form-control"
+                           type="date"
+                           name="dob"
+                           [(ngModel)]="form.data.dob">
+
+                    <small class="text-danger">
+                        {{ form.inputerror.dob }}
+                    </small>
+                </div>
+            </div>
+
+            <!-- Gender -->
+            <div class="row align-items-center g-2 mb-3">
+                <label class="col-sm-4 col-form-label fw-semibold">
+                    {{ 'Gender' | translate }}
+                    <span class="text-danger">*</span>
+                </label>
+
+                <div class="col-sm-8">
+                    <select class="form-select"
+                            name="gender"
+                            [(ngModel)]="form.data.gender">
+
+                        <option value="undefined">
+                            {{ 'GenderOptions.Select' | translate }}
+                        </option>
+
+                        <option value="Male">
+                            {{ 'GenderOptions.Male' | translate }}
+                        </option>
+
+                        <option value="Female">
+                            {{ 'GenderOptions.Female' | translate }}
+                        </option>
+
+                    </select>
+
+                    <small class="text-danger">
+                        {{ form.inputerror.gender }}
+                    </small>
+                </div>
+            </div>
+
+            <!-- Mobile -->
+            <div class="row align-items-center g-2 mb-4">
+                <label class="col-sm-4 col-form-label fw-semibold">
+                    {{ 'Mobile' | translate }}
+                    <span class="text-danger">*</span>
+                </label>
+
+                <div class="col-sm-8">
+                    <input class="form-control"
+                           type="text"
+                           name="phone"
+                           maxlength="10"
+                           [(ngModel)]="form.data.phone"
+                           placeholder="Enter Mobile No.">
+
+                    <small class="text-danger">
+                        {{ form.inputerror.phone }}
+                    </small>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="row">
+                <div class="col-sm-8 offset-sm-4">
+
+                    <button type="button"
+                            class="btn btn-primary me-2"
+                            (click)="signUp()">
+                        {{ 'Buttons.SignUp' | translate }}
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            (click)="reset()">
+                        {{ 'Buttons.Reset' | translate }}
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>

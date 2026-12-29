@@ -1,0 +1,100 @@
+<app-navbar></app-navbar>
+
+<main class="login-page">
+    <div class="container">
+
+        <div class="card login-card border-0 shadow rounded-3 mx-auto">
+
+            <h1 class="text-center text-primary fw-bold mb-4">
+                {{'Login' | translate}}
+            </h1>
+
+            <div class="text-center mb-3" aria-live="polite">
+                <div class="text-success fw-semibold"
+                     *ngIf="!form.error && form.message">
+                    {{ form.message }}
+                </div>
+
+                <div class="text-danger fw-semibold"
+                     *ngIf="form.error && form.message">
+                    {{ form.message }}
+                </div>
+            </div>
+
+            <!-- Login ID -->
+            <div class="row align-items-center g-2 mb-3">
+
+                <label class="col-sm-4 col-form-label fw-semibold">
+                    {{'Login Id' | translate}}
+                    <span class="text-danger">*</span>
+                </label>
+
+                <div class="col-sm-8">
+                    <input
+                        class="form-control"
+                        type="text"
+                        name="loginId"
+                        [(ngModel)]="form.data.loginId"
+                        placeholder="Enter Login ID">
+
+                    <small class="text-danger">
+                        {{form.inputerror.loginId}}
+                    </small>
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="row align-items-center g-2 mb-3">
+
+                <label class="col-sm-4 col-form-label fw-semibold">
+                    {{'Password' | translate}}
+                    <span class="text-danger">*</span>
+                </label>
+
+                <div class="col-sm-8">
+                    <input
+                        class="form-control"
+                        type="password"
+                        name="password"
+                        [(ngModel)]="form.data.password"
+                        placeholder="Enter Password">
+
+                    <small class="text-danger">
+                        {{form.inputerror.password}}
+                    </small>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="row mb-3">
+                <div class="col-sm-8 offset-sm-4">
+
+                    <button
+                        type="button"
+                        class="btn btn-primary me-2"
+                        (click)="signIn()">
+                        {{'Sign In' | translate}}
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-primary"
+                        (click)="signUp()">
+                        {{'Sign Up' | translate}}
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Forgot Password -->
+            <div class="text-center mt-2">
+                <a
+                    class="link-primary text-decoration-none fw-semibold"
+                    [routerLink]="['/forgotpassword']">
+                    {{'Forget my password?' | translate}}
+                </a>
+            </div>
+
+        </div>
+    </div>
+</main>

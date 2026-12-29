@@ -1,0 +1,158 @@
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+app-root {
+    display: block;
+    min-height: 100vh;
+}
+
+/* =========================
+   NAVBAR LAYOUT
+========================= */
+
+app-navbar {
+    display: block;
+    width: 100%;
+    height: 65px;
+}
+
+/* Full width header */
+app-navbar .ors-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 65px;
+    z-index: 1050;
+}
+
+/* Sidebar below header */
+app-navbar .ors-sidebar {
+    position: fixed;
+    top: 65px;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    z-index: 1040;
+}
+
+/* =========================
+   MAIN APPLICATION LAYOUT
+========================= */
+
+.app-shell {
+    min-height: calc(100vh - 65px);
+    display: flex;
+    flex-direction: column;
+    margin-left: 0;
+}
+
+/* Shift content when sidebar exists */
+app-root:has(.ors-sidebar) .app-shell {
+    margin-left: 260px;
+}
+
+.app-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+app-footer {
+    display: block;
+    margin-top: auto;
+}
+
+/* =========================
+   DASHBOARD BACKGROUND
+========================= */
+
+.dashboard-learning {
+    flex: 1;
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 15px;
+
+    background:
+        radial-gradient(circle at 15% 20%, #d9edff 0, transparent 30%),
+        radial-gradient(circle at 85% 75%, #dceeff 0, transparent 32%),
+        linear-gradient(135deg, #f7fbff, #e7f3ff, #f8fbff);
+}
+
+.welcome-card {
+    max-width: 950px;
+    margin: auto;
+    padding: 55px 25px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #e4edf7;
+}
+
+.education-icon {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.welcome-card h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.welcome-card p {
+    font-size: 22px;
+}
+
+.welcome-line {
+    width: 130px;
+    height: 4px;
+    background: #0d6efd;
+    border-radius: 5px;
+    margin: 22px auto 0;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    app-navbar {
+        height: 60px;
+    }
+
+    app-navbar .ors-topbar {
+        height: 60px;
+    }
+
+    app-navbar .ors-sidebar {
+        top: 60px;
+        width: 240px;
+    }
+
+    app-root:has(.ors-sidebar) .app-shell {
+        margin-left: 0;
+    }
+
+    .app-content {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .welcome-card {
+        padding: 35px 15px;
+    }
+
+    .welcome-card h1 {
+        font-size: 26px;
+    }
+}

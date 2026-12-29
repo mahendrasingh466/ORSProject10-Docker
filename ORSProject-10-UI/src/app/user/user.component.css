@@ -1,0 +1,63 @@
+:host {
+    display: block;
+}
+
+.ors-page {
+    min-height: 500px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    background:
+        radial-gradient(circle at 10% 20%, #d9edff 0, transparent 30%),
+        radial-gradient(circle at 90% 80%, #dceeff 0, transparent 32%),
+        linear-gradient(135deg, #f7fbff, #e7f3ff, #f8fbff);
+}
+
+.ors-user-card {
+    max-width: 850px;
+    width: 100%;
+    padding: 35px !important;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid #e4edf7 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 30px rgba(30, 64, 100, 0.12) !important;
+}
+
+.ors-user-card h2 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.ors-user-card .form-control,
+.ors-user-card .form-select {
+    min-height: 40px;
+    border-radius: 6px;
+}
+
+.ors-user-card .form-control:focus,
+.ors-user-card .form-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+}
+
+.ors-user-card .col-form-label {
+    color: #26374a;
+}
+
+.ors-user-card button {
+    min-width: 100px;
+}
+
+@media (max-width: 576px) {
+    .ors-user-card {
+        padding: 18px !important;
+    }
+
+    .ors-user-card h2 {
+        font-size: 25px;
+    }
+
+    .ors-user-card .col-form-label {
+        padding-bottom: 0;
+    }
+}

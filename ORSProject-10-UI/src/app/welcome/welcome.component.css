@@ -1,0 +1,54 @@
+
+.dashboard-learning {
+    flex: 1;
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 15px;
+    background:
+        radial-gradient(circle at 15% 20%, #d9edff, transparent 35%),
+        radial-gradient(circle at 85% 75%, #dceeff, transparent 35%),
+        linear-gradient(135deg, #f7fbff, #e7f3ff, #f8fbff);
+}
+
+.welcome-card {
+    max-width: 950px;
+    margin: auto;
+    padding: 55px 25px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e4edf7;
+}
+
+.education-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.welcome-card h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.welcome-card p {
+    font-size: 22px;
+}
+
+.welcome-line {
+    width: 130px;
+    height: 4px;
+    background: #0d6efd;
+    border-radius: 5px;
+    margin: 22px auto 0;
+}
+
+@media (max-width: 576px) {
+    .welcome-card {
+        padding: 35px 15px;
+    }
+
+    .welcome-card h1 {
+        font-size: 26px;
+    }
+}

@@ -1,0 +1,171 @@
+<app-navbar></app-navbar>
+<main class="container-fluid py-4">
+
+    <div class="card shadow-sm border-0 p-3">
+
+        <!-- Heading -->
+        <h2 class="text-center text-primary fw-bold mb-4">
+            College List
+        </h2>
+
+        <!-- Success and Error Message -->
+        <div class="text-center mb-3">
+
+            <h5 class="text-success" *ngIf="!form.error && form.message">
+                {{ form.message }}
+            </h5>
+
+            <h5 class="text-danger" *ngIf="form.error && form.message">
+                {{ form.message }}
+            </h5>
+
+        </div>
+
+        <div *ngIf="form.list.length > 0">
+
+            <!-- Search Section -->
+            <div class="card bg-light border-0 p-3 mb-3">
+
+                <div class="row align-items-end g-2">
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">
+                            College Name
+                        </label>
+
+                        <input type="text"
+                            name="name"
+                            [(ngModel)]="form.searchParams.name"
+                            placeholder="Enter College Name"
+                            class="form-control">
+                    </div>
+
+                    <div class="col-auto">
+                        <button type="button"
+                            class="btn btn-primary"
+                            (click)="search()">
+                            Search
+                        </button>
+                    </div>
+
+                    <div class="col-auto">
+                        <button type="button"
+                            class="btn btn-outline-secondary"
+                            (click)="reset()">
+                            Reset
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- College Table -->
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle text-center mb-3">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>
+                                <input type="checkbox"
+                                    class="form-check-input"
+                                    [(ngModel)]="isMasterSel"
+                                    (change)="checkUncheckAll($event)">
+                            </th>
+
+                            <th>S.No</th>
+                            <th>Name</th>
+                            <th>Address</th>
+                            <th>State</th>
+                            <th>City</th>
+                            <th>Phone</th>
+                            <th>Edit</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr *ngFor="let m of form.list; let i = index">
+
+                            <td>
+                                <input type="checkbox"
+                                    class="form-check-input"
+                                    #checkboxes
+                                    (change)="checklistUpdate()"
+                                    [id]="m.id"
+                                    [value]="isMasterSel">
+                            </td>
+
+                            <td>{{(form.pageNo*5)+i+1}}</td>
+                            <td>{{m.name}}</td>
+                            <td>{{m.address}}</td>
+                            <td>{{m.state}}</td>
+                            <td>{{m.city}}</td>
+                            <td>{{m.phoneNo}}</td>
+
+                            <td>
+                                <button type="button"
+                                    class="btn btn-outline-primary btn-sm"
+                                    (click)="forward('/college/' + m.id)">
+                                    Edit
+                                </button>
+                            </td>
+
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Pagination and Action Buttons -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+
+                <button type="button"
+                    class="btn btn-outline-primary btn-sm"
+                    (click)="previous()"
+                    [disabled]="form.pageNo == 0">
+                    Previous
+                </button>
+
+                <button type="button"
+                    class="btn btn-success btn-sm"
+                    (click)="forward('/college')">
+                    New
+                </button>
+
+                <button type="button"
+                    class="btn btn-danger btn-sm"
+                    (click)="deleteMany()">
+                    Delete
+                </button>
+
+                <button type="button"
+                    class="btn btn-outline-primary btn-sm"
+                    (click)="next()"
+                    [disabled]="form.nextListSize == 0">
+                    Next
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Empty List -->
+        <div *ngIf="form.list.length == 0" class="text-center py-4">
+
+            <p class="text-muted mb-3">
+                No College Records Found
+            </p>
+
+            <button type="button"
+                class="btn btn-outline-secondary"
+                (click)="reset()">
+                Back
+            </button>
+
+        </div>
+
+    </div>
+
+</main>

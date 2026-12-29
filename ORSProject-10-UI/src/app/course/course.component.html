@@ -1,0 +1,123 @@
+<app-navbar></app-navbar>
+<main class="container py-4">
+
+    <div class="card shadow-sm border-0 p-4 mx-auto" style="max-width: 750px;">
+
+        <!-- Heading -->
+        <h2 *ngIf="!form.data.id" class="text-center text-primary fw-bold mb-4">
+            Add Course
+        </h2>
+
+        <h2 *ngIf="form.data.id > 0" class="text-center text-primary fw-bold mb-4">
+            Update Course
+        </h2>
+
+        <!-- Success and Error Message -->
+        <div class="text-center mb-3">
+
+            <h5 class="text-success" *ngIf="!form.error && form.message">
+                {{form.message}}
+            </h5>
+
+            <h5 class="text-danger" *ngIf="form.error && form.message">
+                {{form.message}}
+            </h5>
+
+        </div>
+
+        <!-- Course Form -->
+        <div class="table-responsive">
+
+            <table class="table table-borderless align-middle mb-3">
+
+                <!-- Course Name -->
+                <tr>
+                    <th class="w-25">
+                        Name <span class="text-danger">*</span>
+                    </th>
+
+                    <td>
+                        <input type="text"
+                            name="name"
+                            [(ngModel)]="form.data.name"
+                            placeholder="Enter Course Name"
+                            class="form-control">
+
+                        <small class="text-danger">
+                            {{form.inputerror.name}}
+                        </small>
+                    </td>
+                </tr>
+
+                <!-- Duration -->
+                <tr>
+                    <th>
+                        Duration <span class="text-danger">*</span>
+                    </th>
+
+                    <td>
+                        <select name="duration"
+                            [(ngModel)]="form.data.duration"
+                            class="form-select">
+
+                            <option value="undefined">------------Select------------</option>
+                            <option [value]="1">1 Year</option>
+                            <option [value]="2">2 Year</option>
+                            <option [value]="3">3 Year</option>
+                            <option [value]="4">4 Year</option>
+                            <option [value]="5">5 Year</option>
+
+                        </select>
+
+                        <small class="text-danger">
+                            {{form.inputerror.duration}}
+                        </small>
+                    </td>
+                </tr>
+
+                <!-- Description -->
+                <tr>
+                    <th>
+                        Description <span class="text-danger">*</span>
+                    </th>
+
+                    <td>
+                        <textarea
+                            name="description"
+                            [(ngModel)]="form.data.description"
+                            rows="3"
+                            placeholder="Enter Short Description"
+                            class="form-control"
+                            style="resize: none;">
+                        </textarea>
+
+                        <small class="text-danger">
+                            {{form.inputerror.description}}
+                        </small>
+                    </td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-center gap-2">
+
+            <button type="button"
+                class="btn btn-primary px-4"
+                (click)="submit()">
+                Save
+            </button>
+
+            <button type="button"
+                class="btn btn-outline-secondary px-4"
+                (click)="forward('courselist')">
+                List
+            </button>
+
+        </div>
+
+    </div>
+
+</main>

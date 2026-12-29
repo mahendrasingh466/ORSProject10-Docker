@@ -1,0 +1,53 @@
+:host {
+    display: block;
+}
+
+.ors-page {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 15px;
+    background:
+        radial-gradient(circle at 10% 20%, #d9edff 0, transparent 30%),
+        radial-gradient(circle at 90% 80%, #dceeff 0, transparent 32%),
+        linear-gradient(135deg, #f7fbff, #e7f3ff, #f8fbff);
+}
+
+.ors-role-card {
+    width: 100%;
+    max-width: 750px;
+    padding: 40px !important;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid #e4edf7;
+    box-shadow: 0 10px 30px rgba(30, 64, 100, 0.12) !important;
+}
+
+.ors-role-card h2 {
+    font-size: 30px;
+}
+
+.ors-role-card .form-control {
+    min-height: 42px;
+    border-radius: 6px;
+}
+
+.ors-role-card textarea.form-control {
+    min-height: 100px;
+}
+
+.ors-role-card .btn {
+    min-width: 90px;
+    border-radius: 6px;
+}
+
+@media (max-width: 576px) {
+    .ors-role-card {
+        padding: 22px !important;
+    }
+
+    .ors-role-card h2 {
+        font-size: 25px;
+    }
+}

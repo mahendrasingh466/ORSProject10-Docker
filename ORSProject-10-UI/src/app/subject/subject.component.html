@@ -1,0 +1,108 @@
+<app-navbar></app-navbar>
+<main class="container-fluid ors-page py-4">
+
+    <div class="card shadow-sm border-0 p-4 mx-auto" style="max-width: 750px;">
+
+        <h2 *ngIf="!form.data.id" class="ors-page-title text-center text-primary mb-4">
+            Add Subject
+        </h2>
+
+        <h2 *ngIf="form.data.id > 0" class="ors-page-title text-center text-primary mb-4">
+            Update Subject
+        </h2>
+
+        <div class="text-center mb-3">
+            <h5 class="text-success mb-0" *ngIf="!form.error && form.message">
+                {{ form.message }}
+            </h5>
+
+            <h5 class="text-danger mb-0" *ngIf="form.error && form.message">
+                {{ form.message }}
+            </h5>
+        </div>
+
+        <table class="table table-bordered align-middle mb-3">
+
+            <tr>
+                <th class="table-light" style="width: 30%;">
+                    Name <span class="text-danger">*</span>
+                </th>
+                <td>
+                    <input
+                        type="text"
+                        name="name"
+                        [(ngModel)]="form.data.name"
+                        placeholder="Enter Subject Name"
+                        class="form-control form-control-sm">
+                    <small class="text-danger">
+                        {{ form.inputerror.name }}
+                    </small>
+                </td>
+            </tr>
+
+            <tr>
+                <th class="table-light">
+                    Course <span class="text-danger">*</span>
+                </th>
+                <td>
+                    <select
+                        name="courseId"
+                        [(ngModel)]="form.data.courseId"
+                        class="form-select form-select-sm">
+
+                        <option value="undefined">------------Select------------</option>
+
+                        <option *ngFor="let obj of form.preload.courseList"
+                                [value]="obj.key">
+                            {{ obj.value }}
+                        </option>
+                    </select>
+
+                    <small class="text-danger">
+                        {{ form.inputerror.courseId }}
+                    </small>
+                </td>
+            </tr>
+
+            <tr>
+                <th class="table-light">
+                    Description <span class="text-danger">*</span>
+                </th>
+                <td>
+                    <textarea
+                        name="description"
+                        [(ngModel)]="form.data.description"
+                        rows="3"
+                        placeholder="Enter Short Description"
+                        class="form-control form-control-sm"
+                        style="resize: none;">
+                    </textarea>
+
+                    <small class="text-danger">
+                        {{ form.inputerror.description }}
+                    </small>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" class="text-center py-3">
+                    <button
+                        type="button"
+                        (click)="submit()"
+                        class="btn btn-primary btn-sm px-4">
+                        Save
+                    </button>
+
+                    <button
+                        type="button"
+                        (click)="forward('subjectlist')"
+                        class="btn btn-outline-primary btn-sm px-4 ms-2">
+                        List
+                    </button>
+                </td>
+            </tr>
+
+        </table>
+    </div>
+
+</main>

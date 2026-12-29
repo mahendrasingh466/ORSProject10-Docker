@@ -1,0 +1,93 @@
+:host {
+    display: block;
+}
+
+.ors-page {
+    min-height: 500px;
+    padding: 35px 20px;
+    background:
+        radial-gradient(circle at 10% 20%, #d9edff 0, transparent 30%),
+        radial-gradient(circle at 90% 80%, #dceeff 0, transparent 32%),
+        linear-gradient(135deg, #f7fbff, #e7f3ff, #f8fbff);
+}
+
+.ors-page-title {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid #e4edf7 !important;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(30, 64, 100, 0.08) !important;
+}
+
+.form-label {
+    color: #26374a;
+}
+
+.form-select,
+.form-control {
+    border-radius: 6px;
+    min-height: 40px;
+}
+
+.table-responsive {
+    border-radius: 8px;
+}
+
+.table {
+    background: #ffffff;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background: #edf4fc;
+    color: #17395c;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 13px;
+}
+
+.table tbody td {
+    padding: 12px;
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f2f8ff;
+}
+
+.form-check-input {
+    cursor: pointer;
+    width: 17px;
+    height: 17px;
+}
+
+.btn {
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .ors-page {
+        padding: 25px 12px;
+    }
+
+    .ors-page-title {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 15px !important;
+    }
+
+    .table {
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,288 @@
+<header class="ors-topbar">
+
+    <a class="ors-brand" [routerLink]="['/dashboard']">
+        {{ 'Links.ORSProject' | translate }}
+    </a>
+
+    <div class="ors-top-actions">
+
+        <select class="form-select form-select-sm ors-language"
+                #locale
+                [value]="translate.currentLang || 'en'"
+                (change)="changeLocale(locale.value)">
+
+            <option value="en">
+                {{ 'LocaleSelect.English' | translate }}
+            </option>
+
+            <option value="hi">
+                {{ 'LocaleSelect.Hindi' | translate }}
+            </option>
+
+        </select>
+
+        <button *ngIf="isLogin()"
+                type="button"
+                class="btn btn-danger btn-sm ors-logout"
+                (click)="logout()">
+            {{ 'Links.Logout' | translate }}
+        </button>
+
+        <a *ngIf="!isLogin()"
+           class="btn btn-primary btn-sm"
+           [routerLink]="['/login']">
+            {{ 'Links.Login' | translate }}
+        </a>
+
+    </div>
+</header>
+
+
+<!-- Sidebar -->
+<aside *ngIf="isLogin()" class="ors-sidebar">
+
+    <div class="ors-user-info">
+
+        <div class="ors-user-icon">👤</div>
+
+        <div>
+            <div class="ors-welcome">Welcome Back</div>
+
+            <div class="ors-user-name">
+                {{ 'Greetings.HiUser' | translate:
+                {name: form.data.fname, role: form.data.role} }}
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="ors-menu">
+
+        <!-- Dashboard -->
+        <a class="ors-menu-link"
+           [routerLink]="['/dashboard']"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{exact:true}">
+
+            <span>▦</span>
+            {{ 'Links.Dashboard' | translate }}
+
+        </a>
+
+
+        <!-- User Management -->
+        <div class="ors-menu-group">
+
+            <button class="ors-menu-heading"
+                    [class.active]="openMenu === 'user'"
+                    (click)="toggleMenu('user')"
+                    [attr.aria-expanded]="openMenu === 'user'">
+
+                <span>♙ User Management</span>
+
+                <span class="ors-arrow"
+                      [class.rotated]="openMenu === 'user'">⌄</span>
+
+            </button>
+
+            <div class="ors-submenu" *ngIf="openMenu === 'user'">
+
+                <a (click)="forward()"
+                   [class.selected-menu]="isCurrentRoute('/myprofile')">
+
+                    {{ 'Links.MyProfile' | translate }}
+
+                </a>
+
+                <a [routerLink]="['/changepassword']"
+                   routerLinkActive="selected-menu">
+
+                    {{ 'Links.ChangePassword' | translate }}
+
+                </a>
+
+                <a [routerLink]="['/user']"
+                   routerLinkActive="selected-menu">
+
+                    {{ 'Links.AddUser' | translate }}
+
+                </a>
+
+                <a [routerLink]="['/userlist']"
+                   routerLinkActive="selected-menu">
+
+                    {{ 'Links.UserList' | translate }}
+
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Role Management -->
+        <div class="ors-menu-group">
+
+            <button class="ors-menu-heading"
+                    [class.active]="openMenu === 'role'"
+                    (click)="toggleMenu('role')"
+                    [attr.aria-expanded]="openMenu === 'role'">
+
+                <span>♜ Role Management</span>
+
+                <span class="ors-arrow"
+                      [class.rotated]="openMenu === 'role'">⌄</span>
+
+            </button>
+
+            <div class="ors-submenu" *ngIf="openMenu === 'role'">
+
+                <a [routerLink]="['/role']"
+                   routerLinkActive="selected-menu">
+                    {{ 'Links.AddRole' | translate }}
+                </a>
+
+                <a [routerLink]="['/rolelist']"
+                   routerLinkActive="selected-menu">
+                    {{ 'Links.RoleList' | translate }}
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- College Management -->
+        <div class="ors-menu-group">
+
+            <button class="ors-menu-heading"
+                    [class.active]="openMenu === 'college'"
+                    (click)="toggleMenu('college')"
+                    [attr.aria-expanded]="openMenu === 'college'">
+
+                <span>▤ College Management</span>
+
+                <span class="ors-arrow"
+                      [class.rotated]="openMenu === 'college'">⌄</span>
+
+            </button>
+
+            <div class="ors-submenu" *ngIf="openMenu === 'college'">
+
+                <a [routerLink]="['/college']"
+                   routerLinkActive="selected-menu">
+                    {{ 'Links.AddCollege' | translate }}
+                </a>
+
+                <a [routerLink]="['/collegelist']"
+                   routerLinkActive="selected-menu">
+                    {{ 'Links.CollegeList' | translate }}
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Student Management -->
+        <div class="ors-menu-group">
+
+            <button class="ors-menu-heading"
+                    [class.active]="openMenu === 'student'"
+                    (click)="toggleMenu('student')"
+                    [attr.aria-expanded]="openMenu === 'student'">
+
+                <span>♧ Student Management</span>
+
+                <span class="ors-arrow"
+                      [class.rotated]="openMenu === 'student'">⌄</span>
+
+            </button>
+
+            <div class="ors-submenu" *ngIf="openMenu === 'student'">
+
+                <a [routerLink]="['/student']"
+                   routerLinkActive="selected-menu">
+                    {{ 'Links.AddStudent' | translate }}
+                </a>
+
+                <a [routerLink]="['/studentlist']"
+                   routerLinkActive="selected-menu">
+                    {{ 'Links.StudentList' | translate }}
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Academic Management -->
+        <div class="ors-menu-group">
+
+            <button class="ors-menu-heading"
+                    [class.active]="openMenu === 'academic'"
+                    (click)="toggleMenu('academic')"
+                    [attr.aria-expanded]="openMenu === 'academic'">
+
+                <span>▣ Academic Management</span>
+
+                <span class="ors-arrow"
+                      [class.rotated]="openMenu === 'academic'">⌄</span>
+
+            </button>
+
+            <div class="ors-submenu" *ngIf="openMenu === 'academic'">
+
+                <a [routerLink]="['/marksheet']"
+                   routerLinkActive="selected-menu">
+                    {{ 'Links.AddMarksheet' | translate }}
+                </a>
+
+                <a [routerLink]="['/marksheetlist']"
+                   routerLinkActive="selected-menu">
+                    {{ 'Links.MarksheetList' | translate }}
+                </a>
+
+                <a [routerLink]="['/course']"
+                   routerLinkActive="selected-menu">
+                    {{ 'Links.AddCourse' | translate }}
+                </a>
+
+                <a [routerLink]="['/courselist']"
+                   routerLinkActive="selected-menu">
+                    {{ 'Links.CourseList' | translate }}
+                </a>
+
+                <a [routerLink]="['/subject']"
+                   routerLinkActive="selected-menu">
+                    {{ 'Links.AddSubject' | translate }}
+                </a>
+
+                <a [routerLink]="['/subjectlist']"
+                   routerLinkActive="selected-menu">
+                    {{ 'Links.SubjectList' | translate }}
+                </a>
+
+                <a [routerLink]="['/timetable']"
+                   routerLinkActive="selected-menu">
+                    {{ 'Links.AddTimetable' | translate }}
+                </a>
+
+                <a [routerLink]="['/timetablelist']"
+                   routerLinkActive="selected-menu">
+                    {{ 'Links.TimetableList' | translate }}
+                </a>
+
+                <a [routerLink]="['/faculty']"
+                   routerLinkActive="selected-menu">
+                    {{ 'Links.AddFaculty' | translate }}
+                </a>
+
+                <a [routerLink]="['/facultylist']"
+                   routerLinkActive="selected-menu">
+                    {{ 'Links.FacultyList' | translate }}
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+</aside>
